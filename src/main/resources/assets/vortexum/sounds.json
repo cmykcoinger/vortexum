@@ -1,0 +1,47 @@
+{
+  "module_enable": {
+    "subtitle": "Module enabled",
+    "category": "master",
+    "sounds": [
+      "vortexum:module_enable"
+    ]
+  },
+  "module_disable": {
+    "subtitle": "Module disabled",
+    "category": "master",
+    "sounds": [
+      "vortexum:module_disable"
+    ]
+  },
+  "celestial_enable": {
+    "subtitle": "Celestial enabled",
+    "category": "master",
+    "sounds": [
+      "vortexum:celestial_enable"
+    ]
+  },
+  "celestial_disable": {
+    "subtitle": "Celestial disabled",
+    "category": "master",
+    "sounds": [
+      "vortexum:celestial_disable"
+    ]
+  },
+  "enablealarm": {
+    "subtitle": "Cooldown Alarm",
+    "category": "master",
+    "sounds": [
+      "vortexum:enablealarm"
+    ]
+  },
+  "spek": {
+    "subtitle": "Spek detected",
+    "category": "master",
+    "sounds": [
+      {
+        "name": "vortexum:spek",
+        "stream": false
+      }
+    ]
+  }
+}

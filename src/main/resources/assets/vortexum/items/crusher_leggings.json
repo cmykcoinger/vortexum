@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "vortexum:item/crusher_leggings"
+  },
+  "oversized_in_gui": true
+}
