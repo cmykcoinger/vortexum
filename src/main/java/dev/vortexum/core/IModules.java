@@ -120,6 +120,12 @@ public interface IModules {
    public Unhook unhook = Unhook.INSTANCE;
    public ViewModel viewModel = ViewModel.INSTANCE;
    public WorldTweaks worldTweaks = WorldTweaks.INSTANCE;
+   public Crosshair crosshair = Crosshair.INSTANCE;
+   public Orbs orbs = Orbs.INSTANCE;
+   public HandTweaks handTweaks = HandTweaks.INSTANCE;
+   public HitColor hitColor = HitColor.INSTANCE;
+   public AspectRatio aspectRatio = AspectRatio.INSTANCE;
+   public SkyColor skyColor = SkyColor.INSTANCE;
    public XCarry xCarry = XCarry.INSTANCE;
    public AutoSwap autoSwap = AutoSwap.INSTANCE;
    public AimBot aimBot = AimBot.INSTANCE;

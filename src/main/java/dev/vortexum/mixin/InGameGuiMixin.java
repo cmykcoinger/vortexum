@@ -7,6 +7,7 @@ import dev.vortexum.render.KawaseBlur;
 import dev.vortexum.core.IMinecraft;
 import dev.vortexum.core.ModuleManager;
 import dev.vortexum.modules.misc.NameProtect;
+import dev.vortexum.modules.render.Crosshair;
 import java.util.Comparator;
 import java.util.List;
 import net.minecraft.client.MinecraftClient;
@@ -139,5 +140,17 @@ public class InGameGuiMixin implements IMinecraft {
       return (Text)(patchedString.equals(patched.getString())
          ? patched
          : Text.literal(patchedString).setStyle(patched.getStyle().withColor(TextColor.fromRgb(15557921))));
+   }
+
+   @Inject(
+      method = {"renderCrosshair"},
+      at = {@At("HEAD")},
+      cancellable = true
+   )
+   private void Vortexum$customCrosshair(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
+      Crosshair crosshair = Crosshair.INSTANCE;
+      if (crosshair != null && crosshair.isEnable() && !this.client.getDebugHud().shouldShowDebugHud() && crosshair.renderCrosshair(context)) {
+         ci.cancel();
+      }
    }
 }

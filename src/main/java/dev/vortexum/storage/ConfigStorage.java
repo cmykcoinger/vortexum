@@ -609,6 +609,8 @@ public class ConfigStorage {
                            )
                         );
                      }
+                  } else if (val5 instanceof IntegerSetting intSetting) {
+                     val4.add(val5.name(), new JsonPrimitive(intSetting.getValue()));
                   } else if (val5 instanceof MultiBooleanSetting val12
                      )
                    {
@@ -779,6 +781,8 @@ public class ConfigStorage {
                                     break;
                                  }
                               }
+                           } else if (val8 instanceof IntegerSetting intSetting) {
+                              intSetting.setValue(val9.getAsInt());
                            } else if (val8 instanceof MultiBooleanSetting val17
                               )
                             {

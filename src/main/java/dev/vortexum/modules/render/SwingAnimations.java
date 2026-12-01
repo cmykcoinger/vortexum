@@ -55,7 +55,7 @@ public class SwingAnimations extends Module {
          .visible(() -> !this.hmiEnable.isState());
       var10003 = "Тип свинга";
       var10004 = "Smooth";
-      var10005 = new String[13];
+      var10005 = new String[16];
       var10005[0] = "Smooth";
       var10005[1] = "Static";
       var10005[2] = "Down";
@@ -69,6 +69,9 @@ public class SwingAnimations extends Module {
       var10005[10] = "Break";
       var10005[11] = "Pander";
       var10005[12] = "Slant";
+      var10005[13] = "Spin";
+      var10005[14] = "Wave";
+      var10005[15] = "Chop";
       this.swingType = new ModeSetting(var10003, var10004, var10005).visible(() -> !this.hmiEnable.isState() && this.swingEnabled.isState());
       this.swingStrength = new NumberSetting("Сила анимации", 1.0F, 0.1F, 3.0F, 0.01F)
          .visible(

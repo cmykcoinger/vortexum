@@ -20,7 +20,7 @@ public class ModuleManager extends ManagerBase<Module> implements IModules {
    public static Chams chams = Chams.INSTANCE;
 
    public void initialize() {
-      Module[] var10001 = new Module[118];
+      Module[] var10001 = new Module[124];
       var10001[0] = ahHelper;
       var10001[1] = autoEZ;
       var10001[2] = wardenHelper;
@@ -139,6 +139,12 @@ public class ModuleManager extends ManagerBase<Module> implements IModules {
       var10001[115] = rwHelper;
       var10001[116] = ftHelper;
       var10001[117] = elytraHelper;
+      var10001[118] = crosshair;
+      var10001[119] = orbs;
+      var10001[120] = handTweaks;
+      var10001[121] = hitColor;
+      var10001[122] = aspectRatio;
+      var10001[123] = skyColor;
       this.add(var10001);
    }
 
