@@ -1,6 +1,9 @@
 package dev.vortexum.mixin;
 
 import dev.vortexum.modules.render.WorldTweaks;
+import dev.vortexum.modules.render.SkyColor;
+import net.minecraft.block.enums.CameraSubmersionType;
+import net.minecraft.client.world.ClientWorld;
 import dev.vortexum.modules.render.NoRender;
 import dev.vortexum.core.ModuleManager;
 import dev.vortexum.render.ColorUtil;
@@ -49,6 +52,25 @@ public class BackgroundRendererMixin {
             int color1 = tweaks.getFogColor();
             cir.setReturnValue(new Fog(fogStart, fogEnd, FogShape.SPHERE, ColorUtil.redf(color1), ColorUtil.greenf(color1), ColorUtil.bluef(color1), 1.0F));
          }
+      }
+   }
+
+   @Inject(
+      method = {"getFogColor"},
+      at = {@At("RETURN")}
+   )
+   private static void Vortexum$skyFogColor(
+      Camera camera, float tickDelta, ClientWorld world, int viewDistance, float skyDarkness, CallbackInfoReturnable<Vector4f> cir
+   ) {
+      SkyColor sky = SkyColor.INSTANCE;
+      if (sky != null && sky.isFog() && camera.getSubmersionType() == CameraSubmersionType.NONE) {
+         Vector4f color = cir.getReturnValue();
+         int vanilla = 0xFF000000
+            | Math.min(255, (int)(color.x * 255.0F)) << 16
+            | Math.min(255, (int)(color.y * 255.0F)) << 8
+            | Math.min(255, (int)(color.z * 255.0F));
+         int tinted = sky.recolor(vanilla, 30);
+         color.set((float)(tinted >> 16 & 0xFF) / 255.0F, (float)(tinted >> 8 & 0xFF) / 255.0F, (float)(tinted & 0xFF) / 255.0F, color.w);
       }
    }
 }

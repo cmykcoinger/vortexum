@@ -3,6 +3,7 @@ package dev.vortexum.mixin;
 import com.google.common.base.MoreObjects;
 import dev.vortexum.modules.render.ShaderHands;
 import dev.vortexum.modules.render.ViewModel;
+import dev.vortexum.modules.render.HandTweaks;
 import dev.vortexum.render.ShaderHandsRenderer;
 import dev.vortexum.modules.render.SwingAnimations;
 import dev.vortexum.core.ModuleManager;
@@ -315,6 +316,26 @@ public abstract class HeldItemRendererMixin {
                      matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees((-16.0F - 8.0F * panderAnim) * (float)i));
                      matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(-83.0F - 26.0F * panderAnim));
                      break;
+                  case "Spin": {
+                     matrices.translate((float)i * 0.56F, -0.52F, -0.72F);
+                     matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees((float)i * swingProgress * 360.0F * strength));
+                     matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(sin2 * -25.0F * strength));
+                     break;
+                  }
+                  case "Wave": {
+                     float wave = MathHelper.sin(swingProgress * (float) Math.PI * 2.0F);
+                     matrices.translate((float)i * 0.56F + wave * 0.08F * (float)i * strength, -0.52F + sin2 * 0.06F * strength, -0.72F);
+                     matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees(wave * 35.0F * (float)i * strength));
+                     matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(sin2 * -45.0F * strength));
+                     break;
+                  }
+                  case "Chop": {
+                     matrices.translate((float)i * 0.5F, -0.4F - sin2 * 0.12F * strength, -0.72F - sin2 * 0.1F * strength);
+                     matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees((float)i * 20.0F));
+                     matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(sin2 * -110.0F * strength + sin1 * 20.0F));
+                     matrices.multiply(RotationAxis.POSITIVE_Z.rotationDegrees((float)i * sin2 * -15.0F * strength));
+                     break;
+                  }
                   case "Slant": {
                      float anim = (float)Math.sin((double)swingProgress * (Math.PI / 2) * 2.0);
                      float rotate = 35.0F * strength;
@@ -434,5 +455,31 @@ public abstract class HeldItemRendererMixin {
 
    private ShaderHands getShaderHands() {
       return ModuleManager.INSTANCE == null ? null : ModuleManager.shaderHands;
+   }
+
+   @Inject(
+      method = {"renderFirstPersonItem"},
+      at = {@At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/render/item/HeldItemRenderer;renderItem(Lnet/minecraft/entity/LivingEntity;Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ModelTransformationMode;ZLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V"
+      )}
+   )
+   private void onRenderHeldItemModel(
+      AbstractClientPlayerEntity player,
+      float tickDelta,
+      float pitch,
+      Hand hand,
+      float swingProgress,
+      ItemStack stack,
+      float equipProgress,
+      MatrixStack matrices,
+      VertexConsumerProvider vertexConsumers,
+      int light,
+      CallbackInfo ci
+   ) {
+      HandTweaks handTweaks = HandTweaks.INSTANCE;
+      if (handTweaks != null && handTweaks.isEnable()) {
+         handTweaks.apply(matrices, hand);
+      }
    }
 }

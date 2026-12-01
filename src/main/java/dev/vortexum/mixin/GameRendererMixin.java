@@ -1,6 +1,11 @@
 package dev.vortexum.mixin;
 
 import dev.vortexum.modules.render.NoRender;
+import dev.vortexum.modules.render.AspectRatio;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.util.Window;
+import org.joml.Matrix4f;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import dev.vortexum.core.ModuleManager;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.util.math.MatrixStack;
@@ -37,6 +42,21 @@ public class GameRendererMixin {
          NoRender noRender = ModuleManager.noRender;
          if (noRender != null && noRender.isTotemAnimationDisabled()) {
             ci.cancel();
+         }
+      }
+   }
+
+   @Inject(
+      method = {"getBasicProjectionMatrix"},
+      at = {@At("RETURN")}
+   )
+   private void Vortexum$aspectRatio(float fovDegrees, CallbackInfoReturnable<Matrix4f> cir) {
+      AspectRatio aspect = AspectRatio.INSTANCE;
+      if (aspect != null && aspect.isEnable()) {
+         Window window = MinecraftClient.getInstance().getWindow();
+         if (window.getFramebufferHeight() > 0) {
+            float windowRatio = (float)window.getFramebufferWidth() / (float)window.getFramebufferHeight();
+            cir.getReturnValue().scaleLocal(windowRatio / Math.max(0.1F, aspect.getRatio()), 1.0F, 1.0F);
          }
       }
    }

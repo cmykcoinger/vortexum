@@ -54,7 +54,9 @@
     "IMinecraftClientAccessor",
     "InGameHudHeartTypeMixin",
     "AllowedAddressResolverMixin",
-    "MultiplayerServerListPingerMixin"
+    "MultiplayerServerListPingerMixin",
+    "OverlayTextureMixin",
+    "ClientWorldSkyColorMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -62,4 +64,4 @@
   "overwrites": {
     "requireAnnotations": true
   }
-}
+}
