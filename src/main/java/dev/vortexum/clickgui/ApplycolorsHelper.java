@@ -45,7 +45,7 @@ public class ApplycolorsHelper implements IMinecraft {
    private float maxScroll;
    private float presetScroll;
    private float presetMaxScroll;
-   private final HudEditorScreen parent;
+   private final net.minecraft.client.gui.screen.Screen parent;
    private static final File THEME_DIR = new File("vortexum");
    private static final File THEME_FILE = new File(THEME_DIR, "themes.json");
    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -110,7 +110,7 @@ public class ApplycolorsHelper implements IMinecraft {
    private static final float PICKER_H_TOT = 60.0F;
 
    public ApplycolorsHelper(
-      HudEditorScreen val
+      net.minecraft.client.gui.screen.Screen val
    ) {
       this.parent = val;
       this.currentColors = buildDefaultColors(
@@ -1560,7 +1560,7 @@ public class ApplycolorsHelper implements IMinecraft {
    }
 
    @Generated
-   public HudEditorScreen getParent() {
+   public net.minecraft.client.gui.screen.Screen getParent() {
       return this.parent;
    }
 

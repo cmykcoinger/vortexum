@@ -189,7 +189,7 @@ public class InterfaceModule extends Module {
    public void onEvent(
       EventRender.Default val
    ) {
-      if (mc == null || !(mc.currentScreen instanceof HudEditorScreen)) {
+      if (mc == null || !(mc.currentScreen instanceof HudEditorScreen || mc.currentScreen instanceof ClickGuiWindowScreen)) {
          boolean flag = this.hudModules
             .is("Ватермарка");
          boolean flag2 = this.hudModules

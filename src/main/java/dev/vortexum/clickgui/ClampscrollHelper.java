@@ -22,7 +22,7 @@ import lombok.Generated;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.MathHelper;
 
-public class ClampscrollHelper {
+public class ClampscrollHelper implements ModuleHost {
    public float x;
    public float y;
    public float width;
@@ -67,6 +67,21 @@ public class ClampscrollHelper {
                      )
             );
       }
+   }
+
+   @Override
+   public float getClipTop() {
+      return this.y + 16.5F;
+   }
+
+   @Override
+   public float getClipBottom() {
+      return this.y + this.height - 4.0F;
+   }
+
+   @Override
+   public ApplycolorsHelper getThemeManager() {
+      return this.parent.getThemeManager();
    }
 
    public void clampScroll() {

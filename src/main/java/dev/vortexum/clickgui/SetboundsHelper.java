@@ -23,6 +23,8 @@ public class SetboundsHelper {
    private float height;
    public String text = "";
    private boolean isFocused;
+   /** Общая прозрачность поля (0..1), для анимации открытия окна. */
+   private float alpha = 1.0F;
    private final String placeholder;
    private static final float ICON_BOX_W = 17.0F;
    private static final float RADIUS = 4.0F;
@@ -45,6 +47,14 @@ public class SetboundsHelper {
       this.height = f4;
    }
 
+   public void setAlpha(float f) {
+      this.alpha = Math.max(0.0F, Math.min(1.0F, f));
+   }
+
+   private int a(int v) {
+      return (int)(v * this.alpha);
+   }
+
    public void render(
       MatrixStack matrices,
       int n,
@@ -62,6 +72,10 @@ public class SetboundsHelper {
          CursorManager.requestIBeam();
       }
 
+      if (this.a(255) <= 0) {
+         return;
+      }
+
       Render2D.drawBlur(
          matrices,
          this.x,
@@ -74,7 +88,7 @@ public class SetboundsHelper {
             75,
             75,
             75,
-            255
+            this.a(255)
          )
       );
       Render2D.drawRoundedRect(
@@ -84,7 +98,7 @@ public class SetboundsHelper {
          this.width,
          this.height,
          4.0F,
-         ColorUtil.setAlphaColor(ColorUtil.getColorWindowBg(), 30)
+         ColorUtil.setAlphaColor(ColorUtil.getColorWindowBg(), this.a(30))
       );
       Render2D.drawRoundedRect(
          matrices,
@@ -96,7 +110,7 @@ public class SetboundsHelper {
          4.0F,
          4.0F,
          4.0F,
-         ColorUtil.setAlphaColor(ColorUtil.getColorHeaderBg(), 80)
+         ColorUtil.setAlphaColor(ColorUtil.getColorHeaderBg(), this.a(80))
       );
       Font font = Fonts.getFont(
          "iconsminced",
@@ -122,7 +136,7 @@ public class SetboundsHelper {
             "g",
             width3,
             width4,
-            ColorUtil.setAlphaColor(ColorUtil.getThemeColor(), 220)
+            ColorUtil.setAlphaColor(ColorUtil.getThemeColor(), this.a(220))
          );
       }
 
@@ -142,8 +156,8 @@ public class SetboundsHelper {
       int color = this.text
                .isEmpty()
             && !this.isFocused
-         ? ColorUtil.setAlphaColor(ColorUtil.getColorInactiveText(), 255)
-         : ColorUtil.setAlphaColor(ColorUtil.getColorText(), 255);
+         ? ColorUtil.setAlphaColor(ColorUtil.getColorInactiveText(), this.a(255))
+         : ColorUtil.setAlphaColor(ColorUtil.getColorText(), this.a(255));
       GuiComponent.drawText(
          matrices,
          font2,
