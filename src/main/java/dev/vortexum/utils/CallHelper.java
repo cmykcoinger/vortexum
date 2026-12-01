@@ -31,7 +31,7 @@ public final class CallHelper implements IMinecraft {
             if (n
                == 344) {
                PlaysoundHelper.playSound("opengui.wav", 0.6, 1.0F);
-               mc.setScreen(new HudEditorScreen());
+               mc.setScreen(new ClickGuiWindowScreen());
             }
 
             if (n

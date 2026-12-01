@@ -144,7 +144,6 @@ public class SettingComponent extends GuiComponent {
             == 0) {
          ApplycolorsHelper color = this.owner
             .getPanel()
-            .getParent()
             .getThemeManager();
          color.setOpen(
             !color.isOpen()

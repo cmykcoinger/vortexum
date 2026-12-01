@@ -24,7 +24,7 @@ import net.minecraft.util.math.MathHelper;
 
 public class ModuleComponent extends GuiComponent {
    private final Module module;
-   private final ClampscrollHelper panel;
+   private final ModuleHost panel;
    private final Animation anim = new Animation(Easing.QUINTIC_OUT, 280L);
    private final Animation hoveranim = new Animation(Easing.QUINTIC_OUT, 200L);
    private final Animation enanim = new Animation(Easing.CUBIC_IN_OUT, 220L);
@@ -35,7 +35,7 @@ public class ModuleComponent extends GuiComponent {
 
    public ModuleComponent(
       Module val,
-      ClampscrollHelper val2
+      ModuleHost val2
    ) {
       this.module = val;
       this.panel = val2;
@@ -432,13 +432,8 @@ public class ModuleComponent extends GuiComponent {
          if (this.anim.getValue() > 0.01F) {
             float width14 = this.y
                + 16.5F;
-            float width15 = this.panel
-                  .getY()
-               + 16.5F;
-            float width16 = this.panel
-                  .getY()
-               + this.panel.getHeight()
-               - 4.0F;
+            float width15 = this.panel.getClipTop();
+            float width16 = this.panel.getClipBottom();
             float width17 = this.y
                + 16.5F;
             float width18 = this.y
@@ -671,7 +666,7 @@ public class ModuleComponent extends GuiComponent {
    }
 
    @Generated
-   public ClampscrollHelper getPanel() {
+   public ModuleHost getPanel() {
       return this.panel;
    }
 
